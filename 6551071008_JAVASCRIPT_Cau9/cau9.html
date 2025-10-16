@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Cau 9</title>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<style>
+body {margin: 30px; font-family: Arial;}
+input, select {margin: 4px;}
+</style>
+</head>
+<body>
+<h3>Personal Information</h3>
+<form id="infoForm">
+  Enter name*: <input type="text" id="name"><br>
+  Sex*: 
+  <input type="radio" name="sex" value="Male">Male
+  <input type="radio" name="sex" value="Female">Female<br>
+  Enter email address*: <input type="text" id="email"><br>
+  Enter birthday (MM/DD/YYYY)*: <input type="text" id="birthday"><br>
+  Enter street address (line 1)*: <input type="text" id="street"><br>
+  Enter city*: <input type="text" id="city"><br>
+  Select a region*: 
+  <select id="region">
+    <option value="">--Select--</option>
+    <option>Viet Nam</option>
+    <option>Japan</option>
+    <option>Laos</option>
+    <option>Campuchia</option>
+    <option>China</option>
+    <option>Others</option>
+  </select><br>
+  Enter 5-digit ZIP code*: <input type="text" id="zip"><br><br>
+  <input type="button" id="finish" value="Finish">
+  <input type="button" id="clear" value="Clear">
+</form>
+
+<script>
+$(document).ready(function(){
+  // Xóa form
+  $("#clear").click(function(){
+    $("#infoForm")[0].reset();
+  });
+
+  // Kiểm tra form
+  $("#finish").click(function(){
+    let name = $("#name").val().trim();
+    let sex = $("input[name='sex']:checked").val();
+    let email = $("#email").val().trim();
+    let birthday = $("#birthday").val().trim();
+    let street = $("#street").val().trim();
+    let city = $("#city").val().trim();
+    let region = $("#region").val();
+    let zip = $("#zip").val().trim();
+    
+    // Kiểm tra rỗng
+    if(!name || !sex || !email || !birthday || !street || !city || !region || !zip){
+      alert("Các trường có dấu * không được để trống!");
+      return;
+    }
+
+    // Kiểm tra email hợp lệ
+    let emailPattern = /^[^@.\s]+(\.[^@.\s]+)*@[^@.\s]+\.[^@.\s]+$/;
+    if(!emailPattern.test(email)){
+      alert("Email không hợp lệ!");
+      return;
+    }
+
+    // Kiểm tra ngày sinh hợp lệ
+    let date = new Date(birthday);
+    let now = new Date();
+    if(isNaN(date.getTime())){
+      alert("Ngày sinh không hợp lệ! (mm/dd/yyyy hoặc mm-dd-yyyy)");
+      return;
+    }
+    if(date.getFullYear() >= now.getFullYear()){
+      alert("Năm sinh phải nhỏ hơn năm hiện tại!");
+      return;
+    }
+
+    // Kiểm tra zip code 5 số
+    if(!/^\d{5}$/.test(zip)){
+      alert("Zip code phải có đúng 5 số!");
+      return;
+    }
+
+    alert("Dữ liệu hợp lệ! Hoàn tất đăng ký.");
+  });
+});
+</script>
+</body>
+</html>

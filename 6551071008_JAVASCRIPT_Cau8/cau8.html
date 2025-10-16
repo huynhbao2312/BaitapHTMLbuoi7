@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Cau 8</title>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<style>
+body {margin: 40px; font-family: 'Times New Roman', Times, serif;}
+input {width: 100px; text-align: center;}
+button {margin: 0 3px; padding: 5px 10px;}
+</style>
+</head>
+<body>
+<h3>MÁY TÍNH</h3>
+<input type="number" id="num1" value="12">
+<button class="op" data-op="+">+</button>
+<button class="op" data-op="-">-</button>
+<button class="op" data-op="*">×</button>
+<button class="op" data-op="/">/</button>
+<button class="op" data-op="^">^</button>
+<input type="number" id="num2" value="14"> =
+<input type="text" id="result" readonly>
+
+<script>
+$(document).ready(function(){
+  $(".op").click(function(){
+    let a = parseFloat($("#num1").val());
+    let b = parseFloat($("#num2").val());
+    let op = $(this).data("op");
+    let kq = 0;
+    
+    switch(op){
+      case '+': kq = a + b; break;
+      case '-': kq = a - b; break;
+      case '*': kq = a * b; break;
+      case '/': kq = b !== 0 ? a / b : "NaN"; break;
+      case '^': kq = Math.pow(a, b); break;
+    }
+    $("#result").val(kq);
+  });
+});
+</script>
+</body>
+</html>

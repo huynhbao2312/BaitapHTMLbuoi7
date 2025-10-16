@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cau 7</title>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<style>
+body {margin: 30px; font-family: Arial;}
+</style>
+</head>
+<body>
+<h3>Nhập đường link và nhấn "Submit" để chuyển hướng:</h3>
+<form id="linkForm">
+  <input type="text" id="linkInput" placeholder="Nhập đường link" size="40">
+  <button type="submit">Submit</button>
+</form>
+
+<script>
+$(document).ready(function(){
+  $("#linkForm").submit(function(e){
+    e.preventDefault();
+    let link = $("#linkInput").val().trim();
+    if(link === "") {
+      alert("Vui lòng nhập đường link!");
+      return;
+    }
+    if(confirm("Bạn có muốn vào đường link này không vậy?"))
+      window.location.href = link;
+  });
+});
+</script>
+</body>
+</html>

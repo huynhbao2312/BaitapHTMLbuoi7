@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>Cau 6</title>
+<style>
+body {margin: 30px; font-family: Arial;}
+</style>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+<form>
+  Select your favorite Color:
+  <select id="mySelect">
+    <option>Red</option>
+    <option>Green</option>
+    <option>Blue</option>
+    <option>White</option>
+  </select>
+  <input type="button" id="btnCount" value="Count and Output all items">
+</form>
+
+<script>
+$(document).ready(function(){
+  $("#btnCount").click(function(){
+    let items = $("#mySelect option");
+    let count = items.length;
+    let list = "";
+    items.each(function(){ list += $(this).text() + "\n"; });
+    alert("Số lượng mục: " + count + "\nDanh sách:\n" + list);
+  });
+});
+</script>
+</body>
+</html>

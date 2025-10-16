@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Cau 10</title>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<style>
+body {margin: 30px; font-family: 'Times New Roman', Times, serif;}
+#calculator {
+  width: 210px;
+  padding: 10px;
+  border: 3px groove #888;
+  background: #eee;
+}
+#display {
+  width: 200px;
+  height: 25px;
+  margin-bottom: 10px;
+  text-align: right;
+  font-size: 18px;
+}
+button {
+  width: 45px;
+  height: 40px;
+  margin: 3px;
+  font-size: 16px;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+<div id="calculator">
+  <input type="text" id="display" readonly>
+  <br>
+  <button>1</button><button>2</button><button>3</button><button>+</button><br>
+  <button>4</button><button>5</button><button>6</button><button>-</button><br>
+  <button>7</button><button>8</button><button>9</button><button>x</button><br>
+  <button>C</button><button>0</button><button>=</button><button>/</button>
+</div>
+
+<script>
+$(document).ready(function(){
+  // Nhập bằng chuột
+  $("button").click(function(){
+    let val = $(this).text();
+    if(val === "C"){
+      $("#display").val("");
+    } else if(val === "="){
+      tinhToan();
+    } else {
+      $("#display").val($("#display").val() + val);
+    }
+  });
+
+  // Nhập bằng bàn phím
+  $(document).keypress(function(e){
+    let key = String.fromCharCode(e.which);
+    if(/[0-9+\-*/x]/.test(key)){
+      if(key === "x") key = "*";
+      $("#display").val($("#display").val() + key);
+    } else if(e.which === 13){ // Enter
+      tinhToan();
+    }
+  });
+
+  // Hàm tính toán và kiểm tra
+  function tinhToan(){
+    let exp = $("#display").val().replace(/x/g, "*").trim();
+    // Biểu thức hợp lệ: số + toán tử + số
+    if(!/^[-]?\d+(\.\d+)?\s*[\+\-\*\/]\s*[-]?\d+(\.\d+)?$/.test(exp)){
+      alert("Biểu thức không hợp lệ!!!");
+      return;
+    }
+    try{
+      let result = eval(exp);
+      $("#display").val(result);
+    }catch{
+      alert("Có lỗi khi tính toán!");
+    }
+  }
+});
+</script>
+</body>
+</html>
